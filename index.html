@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-static-preview>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>تحلیل پوست</title>
+  <meta name="theme-color" content="#edf8ff">
+  <link rel="icon" type="image/png" href="./app-icon.png">
+  <link rel="apple-touch-icon" href="./app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap">
+  <script async src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner flex items-center justify-between">
+      <a class="wordmark" href="./"><img src="./app-icon.png" alt="" width="32" height="32"> <span data-i18n="title">تحلیل پوست</span></a>
+      <div class="language-switch" role="group" data-i18n-label="language">
+        <button type="button" data-language="en" lang="en" aria-pressed="false"><img src="./flag-us.svg" alt="" width="24" height="14"> English</button>
+        <button type="button" data-language="fa" lang="fa" aria-pressed="true"><img src="./flag-ir.svg" alt="" width="24" height="14"> فارسی</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title"><span data-i18n="heroFirst">نگاهی دقیق‌تر</span><br><span data-i18n="heroSecond">به پوست شما</span></h1>
+        <p data-i18n="intro">از چهره‌تان عکس بگیرید یا عکسی بارگذاری کنید تا ده امتیاز پوست و محل نشانه‌های قابل مشاهده را ببینید.</p>
+        <a class="hero-link" href="#photo"><span data-i18n="add">افزودن عکس</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="sky-art" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="workspace" id="photo" aria-labelledby="photo-title">
+      <div class="section-heading">
+        <div><h2 id="photo-title" data-i18n="photoTitle">عکس چهرهٔ شما</h2><p data-i18n="lighting">در نور روشن و یکنواخت، مستقیم به دوربین نگاه کنید.</p></div>
+        <details class="settings">
+          <summary data-i18n="settings">تنظیمات تحلیل</summary>
+          <div class="settings-panel">
+            <label for="columns" data-i18n="columns">تعداد کارت‌ها در هر ردیف</label>
+            <select id="columns"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            <label><input type="checkbox" id="superRes"> <span data-i18n="superRes">افزایش وضوح با هوش مصنوعی</span></label>
+            <label><input type="checkbox" id="debug"> <span data-i18n="debug">نمایش داده‌های خام عیب‌یابی</span></label>
+          </div>
+        </details>
+      </div>
+      <p id="preview-notice" class="preview-notice" data-i18n="previewNotice" hidden>این پیش‌نمایش رابط کاربری را نشان می‌دهد. برای تحلیل عکس، برنامهٔ پایتون را اجرا کنید.</p>
+      <div class="tabs" role="tablist" aria-label="Photo source" data-i18n-label="source">
+        <button type="button" role="tab" id="upload-tab" data-i18n="upload" aria-controls="upload-panel" aria-selected="true">بارگذاری</button>
+        <button type="button" role="tab" id="webcam-tab" data-i18n="webcam" aria-controls="webcam-panel" aria-selected="false" tabindex="-1">دوربین</button>
+      </div>
+      <div id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+        <label class="dropzone" for="file">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 15V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+          <strong data-i18n="choose">عکسی انتخاب کنید یا آن را اینجا بکشید</strong>
+          <span data-i18n="formats">فرمت‌های JPG، PNG، BMP و WebP، حداکثر ۲۰۰ مگابایت</span>
+          <input id="file" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp">
+        </label>
+      </div>
+      <div id="webcam-panel" role="tabpanel" aria-labelledby="webcam-tab" hidden>
+        <div class="camera-actions">
+          <button class="button" id="camera-toggle" type="button" aria-pressed="false">روشن کردن دوربین</button>
+          <button class="button secondary" id="capture" data-i18n="capture" type="button" hidden>گرفتن عکس</button>
+        </div>
+        <video id="camera" autoplay playsinline muted hidden></video>
+        <p id="camera-message" role="status">دوربین خاموش است.</p>
+      </div>
+      <div class="selection" id="selection" hidden>
+        <span id="filename"></span><button id="clear-photo" data-i18n="clear" class="text-button" type="button">پاک کردن عکس</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" data-i18n="scoreSummary">خلاصهٔ امتیازها</h2>
+      <div id="scores" class="score-grid"></div>
+      <h2 class="detail-title" data-i18n="details">جزئیات امتیازهای پوست</h2>
+      <div id="cards" class="detail-grid"></div>
+      <details id="debug-panel" hidden><summary data-i18n="debugValues">داده‌های خام عیب‌یابی</summary><pre id="debug-values"></pre></details>
+      <a id="download" data-i18n="download" class="button secondary" download="skin_analysis.png">دریافت تصویر تحلیل (انگلیسی)</a>
+    </section>
+
+    <footer class="offers">
+      <p data-i18n="disclaimer">امتیازهای پوست تقریبی و صرفاً برای اطلاع‌رسانی هستند.</p>
+      <button type="button" id="offers" data-i18n="offers" class="button" aria-controls="offers-message" aria-expanded="false">پیشنهادهای ما</button>
+      <p id="offers-message" data-i18n="noOffers" hidden>در حال حاضر پیشنهادی ثبت نشده است.</p>
+    </footer>
+  </main>
+</body>
+</html>
